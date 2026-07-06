@@ -15,11 +15,11 @@ export interface HeroData {
 export const HERO_DATA: HeroData = {
   name: "Kartik Sharma",
   titles: [
-    "AI-Focused Software Engineer",
-    "Web Application Builder",
-    "Problem Solver"
+    "AI Software Engineer",
+    "Full-Stack Developer",
+    "GenAI Product Builder"
   ],
-  description: "Computer Science Engineering graduate with hands-on experience developing AI-powered applications, automation solutions, and full-stack web projects that solve real-world problems. Passionate about Artificial Intelligence, software engineering, and emerging technologies, with practical experience in AI-assisted development, prompt engineering, research, and rapid prototyping. Demonstrated innovation through a published patent, AI research contributions, and self-driven projects. Strong analytical, communication, and problem-solving skills with a continuous learning mindset, eager to build impactful technology and grow in dynamic, innovation-focused teams.",
+  description: "I am an AI Software Engineer specializing in building intelligent, scalable full-stack applications. With a robust foundation in Computer Science and a focus on Generative AI, I architect solutions that bridge complex machine learning capabilities with intuitive, high-performance web experiences. My work spans rapid prototyping, advanced prompt engineering, and patented AI research—driven by a relentless focus on solving real-world problems and delivering immediate business value.",
   imagePath: "/profile.jpg",
   buttons: {
     primary: { text: "Explore My Work", link: "#projects" },
@@ -27,11 +27,11 @@ export const HERO_DATA: HeroData = {
     tertiary: { text: "Email Me", link: "mailto:bekartikk2580@gmail.com" }
   },
   engineeringHighlights: [
-    "AI Product Builder",
-    "Full-Stack Developer",
-    "Prompt Engineering",
-    "Automation Solutions",
-    "Continuous Learning"
+    "AI Architecture",
+    "Full-Stack Engineering",
+    "Advanced Prompt Engineering",
+    "Workflow Automation",
+    "Rapid Prototyping"
   ],
   achievements: [
     "1 Published Patent",

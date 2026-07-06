@@ -19,7 +19,7 @@ export function AssistantOrb() {
   return (
     <AnimatePresence>
       {!isOpen && (
-        <div className="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 flex items-center gap-4">
+        <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] right-6 md:bottom-[calc(env(safe-area-inset-bottom)+6.5rem)] md:right-10 lg:bottom-12 lg:right-12 z-50 flex items-center gap-4">
           <AnimatePresence>
             {showHint && (
               <m.div

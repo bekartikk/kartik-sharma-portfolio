@@ -64,10 +64,10 @@ export function PortfolioAssistant() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={clearHistory} className="p-2 rounded-full hover:bg-white/10 text-gray-400 transition-colors" title="Clear History">
+                <button onClick={clearHistory} className="p-2 rounded-full hover:bg-white/10 text-gray-400 transition-colors" title="Clear History" aria-label="Clear Chat History">
                   <Trash2 size={18} />
                 </button>
-                <button onClick={() => setIsOpen(false)} className="p-2 rounded-full hover:bg-white/10 text-gray-400 transition-colors">
+                <button onClick={() => setIsOpen(false)} className="p-2 rounded-full hover:bg-white/10 text-gray-400 transition-colors" aria-label="Close AI Assistant">
                   <X size={20} />
                 </button>
               </div>
@@ -136,6 +136,7 @@ export function PortfolioAssistant() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask me anything..."
+                  aria-label="Type your message"
                   disabled={isTyping}
                   autoFocus
                   className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-4 pr-12 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-electric-blue focus:border-transparent disabled:opacity-50 transition-all shadow-inner"
@@ -143,6 +144,7 @@ export function PortfolioAssistant() {
                 <button
                   type="submit"
                   disabled={!input.trim() || isTyping}
+                  aria-label="Send message"
                   className="absolute right-2 p-2 rounded-lg bg-electric-blue text-black hover:bg-electric-blue/90 hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send size={16} />

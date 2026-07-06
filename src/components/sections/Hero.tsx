@@ -1,7 +1,9 @@
 "use client";
 
 import { m, useReducedMotion } from "framer-motion";
-import { HeroCanvas } from "@/components/ui/HeroCanvas";
+import dynamic from "next/dynamic";
+
+const HeroCanvas = dynamic(() => import("@/components/ui/HeroCanvas").then(mod => mod.HeroCanvas), { ssr: false });
 import { Button } from "@/components/ui/Button";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { AnimatedText } from "@/components/ui/AnimatedText";

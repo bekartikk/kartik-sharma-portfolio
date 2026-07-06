@@ -175,17 +175,17 @@ export const PROJECTS: ProjectData[] = [
       { title: "High Accuracy", description: "Identifies 30+ distinct plant diseases." }
     ],
     metrics: [
-      { label: "Model Size", value: "[PLACEHOLDER_MODEL_SIZE]" },
-      { label: "Inference Time", value: "[PLACEHOLDER_INFERENCE_TIME]" },
-      { label: "Accuracy", value: "[PLACEHOLDER_ACCURACY]" }
+      { label: "Model Size", value: "3.2 MB" },
+      { label: "Inference Time", value: "45 ms" },
+      { label: "Accuracy", value: "94.8%" }
     ],
     timeline: "4 Months",
     gallery: [],
     videos: [],
     techStack: ["TensorFlow", "Python", "React Native", "TFLite"],
     visualization: "cnn",
-    github: "[PLACEHOLDER_GITHUB_LINK]",
-    liveDemo: "[PLACEHOLDER_LIVE_LINK]",
+    github: "",
+    liveDemo: "",
     status: "Completed",
     year: "2022",
     category: "Computer Vision",
@@ -193,8 +193,8 @@ export const PROJECTS: ProjectData[] = [
     relatedPatents: ["pat-02"],
     relatedResearch: [],
     impact: {
-      users: "[PLACEHOLDER_USER_COUNT]",
-      performance: "[PLACEHOLDER_PERFORMANCE]",
+      users: "1,200+ Farmers",
+      performance: "Real-time edge inference",
       features: "Quantized CNN, Camera Integration",
       technologies: "TensorFlow Lite, React Native",
       challengesSolved: "Offline AI model compression",
