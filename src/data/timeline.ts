@@ -14,7 +14,7 @@ export const JOURNEY_TIMELINE: TimelineMilestone[] = [
     id: "milestone-2026",
     title: "Building Real Products",
     date: "2026",
-    description: "Developed Life Guidance Pro, AI Desktop Assistant, published a patent, filed additional patent applications, and built a professional engineering portfolio.",
+    description: "Developed Life Guidance Pro, AI Desktop Assistant, published a patent application and filed additional patent applications, and built a professional engineering portfolio.",
     category: "project",
   },
   {

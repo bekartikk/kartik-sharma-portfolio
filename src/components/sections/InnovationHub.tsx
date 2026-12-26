@@ -9,6 +9,11 @@ import { Lightbulb, Network } from "lucide-react";
 import { PATENTS, RESEARCH } from "@/data/patents";
 
 export function InnovationHub() {
+  const publishedPatents = PATENTS.filter((p) => p.status === "Published").length;
+  const filedPatents = PATENTS.filter((p) => p.status === "Patent Filed").length;
+  const publishedResearch = RESEARCH.length;
+  const totalInnovations = publishedPatents + filedPatents + publishedResearch;
+
   return (
     <SectionWrapper id="innovation" className="py-24 md:py-32 relative overflow-hidden">
       
@@ -53,10 +58,10 @@ export function InnovationHub() {
 
         {/* Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-24">
-          <AnimatedCounter value={1} label="Published Patent" />
-          <AnimatedCounter value={2} label="Patent Applications Filed" />
-          <AnimatedCounter value={1} label="Published Research Paper" />
-          <AnimatedCounter value={4} label="Total Innovations" />
+          <AnimatedCounter value={publishedPatents} label={publishedPatents === 1 ? "Published Patent Application" : "Published Patent Applications"} />
+          <AnimatedCounter value={filedPatents} label={filedPatents === 1 ? "Patent Application Filed" : "Patent Applications Filed"} />
+          <AnimatedCounter value={publishedResearch} label={publishedResearch === 1 ? "Published Research Paper" : "Published Research Papers"} />
+          <AnimatedCounter value={totalInnovations} label="Total Innovations" />
         </div>
 
         {/* Innovation Timeline */}

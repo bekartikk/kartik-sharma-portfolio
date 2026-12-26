@@ -19,7 +19,7 @@ export const HERO_DATA: HeroData = {
     "Full-Stack Developer",
     "GenAI Product Builder"
   ],
-  description: "I am an AI Software Engineer specializing in building intelligent, scalable full-stack applications. With a robust foundation in Computer Science and a focus on Generative AI, I architect solutions that bridge complex machine learning capabilities with intuitive, high-performance web experiences. My work spans rapid prototyping, advanced prompt engineering, and patented AI research—driven by a relentless focus on solving real-world problems and delivering immediate business value.",
+  description: "I am an AI Software Engineer specializing in building intelligent, scalable full-stack applications. With a robust foundation in Computer Science and a focus on Generative AI, I architect solutions that bridge complex machine learning capabilities with intuitive, high-performance web experiences. My work spans rapid prototyping, advanced prompt engineering, and published patent application and AI research—driven by a relentless focus on solving real-world problems and delivering immediate business value.",
   imagePath: "/profile.jpg",
   buttons: {
     primary: { text: "Explore My Work", link: "#projects" },
@@ -34,7 +34,7 @@ export const HERO_DATA: HeroData = {
     "Rapid Prototyping"
   ],
   achievements: [
-    "1 Published Patent",
+    "1 Published Patent Application",
     "2 Patent Applications",
     "1 Published Research Paper",
     "AI Product Builder",

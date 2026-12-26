@@ -1,6 +1,7 @@
 export interface Education {
   degree: string;
   university: string;
+  duration?: string;
   graduationYear: string;
   coursework: string[];
 }
@@ -44,6 +45,7 @@ export interface VerifiedDocuments {
 export const EDUCATION_DATA: Education = {
   degree: "Bachelor of Engineering (Computer Science Engineering)",
   university: "Chandigarh University",
+  duration: "2022–2026",
   graduationYear: "2026",
   coursework: [
     "Artificial Intelligence",
@@ -162,8 +164,8 @@ export const PROFESSIONAL_DEVELOPMENT_DATA: ProfessionalDevelopment = {
 };
 
 export const ACHIEVEMENTS_DATA: string[] = [
-  "Published Patent",
-  "Three Patent Applications",
+  "Published Patent Application",
+  "Two Patent Applications",
   "Published Research Paper",
   "AI Product Development",
   "Full Stack Projects",

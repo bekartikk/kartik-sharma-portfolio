@@ -4,7 +4,7 @@
 The AI Portfolio design system is built on the principles of **Deep Space, Elegant AI, and Luxury Technology**. It strictly avoids visual clutter, neon cyberpunk tropes, and generic layouts.
 
 ## Color Tokens
-- **Deep Space**: `#050505` - The primary background. Evokes depth and infinity.
+- **Deep Space**: `#030712` - The primary background. Evokes depth and infinity.
 - **Electric Blue**: `#00C3FF` - Used for primary accents, technological highlights, and interactive elements.
 - **Royal Purple**: `#7B61FF` - Used for AI-specific gradients, secondary highlights, and depth.
 - **Success Emerald**: `#10B981` - Semantic color for positive metrics, accuracy, and completion.

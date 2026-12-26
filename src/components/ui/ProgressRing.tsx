@@ -1,5 +1,5 @@
 "use client";
-import { m, useInView } from "framer-motion";
+import { m, useInView, useReducedMotion } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { cn } from "@/utils/cn";
 
@@ -24,6 +24,7 @@ export function ProgressRing({
 }: ProgressRingProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const prefersReducedMotion = useReducedMotion();
   const [displayValue, setDisplayValue] = useState(0);
 
   const radius = (size - strokeWidth) / 2;
@@ -37,12 +38,20 @@ export function ProgressRing({
 
   useEffect(() => {
     if (!isInView) return;
+
+    if (prefersReducedMotion) {
+      const immediate = requestAnimationFrame(() => setDisplayValue(value));
+      return () => cancelAnimationFrame(immediate);
+    }
     
     // Animate the number counter
     let startTime: number;
+    let rafId = 0;
+    let isActive = true;
     const duration = 1500;
     
     const animate = (timestamp: number) => {
+      if (!isActive) return;
       if (!startTime) startTime = timestamp;
       const progress = timestamp - startTime;
       const percentage = Math.min(progress / duration, 1);
@@ -53,18 +62,23 @@ export function ProgressRing({
       setDisplayValue(Math.round(easePercentage * value));
       
       if (progress < duration) {
-        requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
       }
     };
     
-    requestAnimationFrame(animate);
-  }, [isInView, value]);
+    rafId = requestAnimationFrame(animate);
+
+    return () => {
+      isActive = false;
+      cancelAnimationFrame(rafId);
+    };
+  }, [isInView, value, prefersReducedMotion]);
 
   return (
     <div ref={ref} className={cn("flex flex-col items-center justify-center p-6 bg-white/5 rounded-2xl border border-white/10 hover:border-white/20 transition-colors", className)}>
       <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
         {/* Background Ring */}
-        <svg className="absolute inset-0 w-full h-full -rotate-90">
+        <svg aria-hidden="true" className="absolute inset-0 w-full h-full -rotate-90">
           <circle
             cx={size / 2}
             cy={size / 2}
@@ -80,9 +94,9 @@ export function ProgressRing({
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             className={cn("fill-none", colorMap[color].split(' ')[1])}
-            initial={{ strokeDashoffset: circumference }}
-            animate={isInView ? { strokeDashoffset: circumference - (value / 100) * circumference } : { strokeDashoffset: circumference }}
-            transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 }}
+            initial={prefersReducedMotion ? { strokeDashoffset: circumference - (value / 100) * circumference } : { strokeDashoffset: circumference }}
+            animate={isInView || prefersReducedMotion ? { strokeDashoffset: circumference - (value / 100) * circumference } : { strokeDashoffset: circumference }}
+            transition={prefersReducedMotion ? { duration: 0 } : { duration: 1.5, ease: "easeOut", delay: 0.2 }}
             style={{ strokeDasharray: circumference }}
           />
         </svg>

@@ -5,21 +5,50 @@ import Lenis from "@studio-freight/lenis";
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const lenis = new Lenis({
-      lerp: 0.1,
-      wheelMultiplier: 1,
-      smoothWheel: true,
-    });
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lenis: Lenis | null = null;
+    let rafId = 0;
+    let isActive = false;
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+    const startLenis = () => {
+      if (isActive || mediaQuery.matches) return;
+      isActive = true;
+      lenis = new Lenis({
+        lerp: 0.1,
+        wheelMultiplier: 1,
+        smoothWheel: true,
+      });
 
-    requestAnimationFrame(raf);
+      function raf(time: number) {
+        if (!isActive || !lenis) return;
+        lenis.raf(time);
+        rafId = requestAnimationFrame(raf);
+      }
+
+      rafId = requestAnimationFrame(raf);
+    };
+
+    const stopLenis = () => {
+      isActive = false;
+      cancelAnimationFrame(rafId);
+      lenis?.destroy();
+      lenis = null;
+    };
+
+    const handlePreferenceChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        stopLenis();
+      } else {
+        startLenis();
+      }
+    };
+
+    startLenis();
+    mediaQuery.addEventListener("change", handlePreferenceChange);
 
     return () => {
-      lenis.destroy();
+      mediaQuery.removeEventListener("change", handlePreferenceChange);
+      stopLenis();
     };
   }, []);
 

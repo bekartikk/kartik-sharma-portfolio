@@ -17,6 +17,12 @@ export interface ProjectImpact {
   futureScale?: string;
 }
 
+export interface ProjectArchitectureNode {
+  id: string;
+  label: string;
+  color?: "blue" | "purple" | "emerald";
+}
+
 export interface ProjectData {
   id: string;
   slug: string;
@@ -28,6 +34,7 @@ export interface ProjectData {
   problem: string;
   solution: string;
   architecture: string;
+  architectureNodes?: ProjectArchitectureNode[];
   technicalChallenges: string[];
   lessonsLearned: string[];
   futureRoadmap: string[];
@@ -62,6 +69,13 @@ export const PROJECTS: ProjectData[] = [
     problem: "General LLMs lose conversational context quickly and fail at providing long-term, personalized coaching that adapts to the user's emotional state and progress.",
     solution: "Developed a custom Node.js orchestration engine combining Firestore for real-time state management with Supabase for context-aware memory retrieval, allowing the AI to understand the user holistically.",
     architecture: "React/Vite Frontend, Firebase Authentication, Firestore, Node.js/Express Backend, Supabase (pgvector), and OpenAI/Gemini API integration.",
+    architectureNodes: [
+      { id: "lgp-ui", label: "React / Vite UI", color: "blue" },
+      { id: "lgp-api", label: "Node.js / Express + Firebase Auth", color: "purple" },
+      { id: "lgp-state", label: "Firestore (State)", color: "emerald" },
+      { id: "lgp-vec", label: "Supabase pgvector (Memory)", color: "emerald" },
+      { id: "lgp-llm", label: "OpenAI / Gemini API", color: "purple" }
+    ],
     technicalChallenges: [
       "Managing context window eviction: Aggressively clipping and sanitizing memory logs to prevent token limit exhaustion.",
       "Latency masking: Designing comprehensive loading skeletons in the UI to handle inevitable AI generation wait times.",
@@ -96,7 +110,7 @@ export const PROJECTS: ProjectData[] = [
     status: "Completed",
     year: "2024",
     category: "Generative AI",
-    relatedSkills: ["react", "nodejs", "openai"],
+    relatedSkills: ["react", "nodejs", "openai-api"],
     relatedPatents: [],
     relatedResearch: []
   },
@@ -111,6 +125,13 @@ export const PROJECTS: ProjectData[] = [
     problem: "Cloud-based AI assistants lack the necessary permissions to securely control local operating systems, while basic local scripts lack intelligent conversational reasoning.",
     solution: "Built a hybrid architecture decoupling heavy local OS access and Vosk speech-to-text on a Python backend from a fluid Electron/React frontend, bridged via WebSockets.",
     architecture: "Python 3.10 Backend, Vosk (Offline Voice), pyttsx3 (TTS), Electron/React Frontend, WebSocket Realtime Hub, Provider API Failover (OpenAI/Gemini/Groq).",
+    architectureNodes: [
+      { id: "ada-ui", label: "Electron / React UI", color: "blue" },
+      { id: "ada-ws", label: "WebSocket Realtime Hub", color: "blue" },
+      { id: "ada-py", label: "Python 3.10 Backend", color: "emerald" },
+      { id: "ada-voice", label: "Vosk STT / pyttsx3 TTS", color: "emerald" },
+      { id: "ada-llm", label: "OpenAI / Gemini / Groq Failover", color: "purple" }
+    ],
     technicalChallenges: [
       "Managing audio feedback loops: Preventing the assistant's own TTS output from triggering the microphone and causing false interruptions.",
       "Securing desktop automation: Building a strict alias dictionary to prevent arbitrary or malicious code execution.",
@@ -144,7 +165,7 @@ export const PROJECTS: ProjectData[] = [
     status: "Completed",
     year: "2023",
     category: "Edge AI",
-    relatedSkills: ["python", "react", "openai", "electron"],
+    relatedSkills: ["python", "react", "openai-api"],
     relatedPatents: [],
     relatedResearch: []
   },
@@ -154,51 +175,39 @@ export const PROJECTS: ProjectData[] = [
     featured: true,
     priority: 3,
     title: "Plant Disease Detection",
-    subtitle: "Edge-Optimized CNN Diagnostic Tool",
-    summary: "A mobile application utilizing heavily pruned Convolutional Neural Networks to detect crop diseases offline in remote agricultural areas.",
-    problem: "Farmers in remote areas lack internet access, rendering cloud-based diagnostic tools useless.",
-    solution: "Developed an extremely lightweight CNN using advanced pruning and quantization techniques to fit the entire model inside a mobile application bundle.",
-    architecture: "Model trained in TensorFlow/Keras, converted to TFLite. Mobile app built in React Native.",
+    subtitle: "Machine Learning Exploration on Plant Leaf Datasets",
+    summary: "Explored machine learning concepts for agricultural disease detection using plant leaf datasets.",
+    problem: "Agricultural disease detection is an important computer vision problem requiring reliable image classification on plant leaf datasets.",
+    solution: "Explored machine learning concepts for agricultural disease detection using plant leaf datasets.",
+    architecture: "Exploratory machine learning workflow studying plant leaf datasets for agricultural disease classification.",
+    architectureNodes: [
+      { id: "pdd-data", label: "Plant Leaf Datasets", color: "blue" },
+      { id: "pdd-ml", label: "Machine Learning Exploration", color: "purple" },
+      { id: "pdd-cls", label: "Disease Detection Concepts", color: "emerald" }
+    ],
     technicalChallenges: [
-      "Maintaining high accuracy (>90%) while reducing model size to under 10MB.",
-      "Handling varying lighting conditions in user-submitted photos."
+      "Exploring image-based classification approaches on plant leaf datasets."
     ],
     lessonsLearned: [
-      "Data augmentation (rotations, brightness shifts) is more important than network depth in field conditions.",
-      "Quantization from float32 to int8 has negligible impact on CNN accuracy for this specific domain."
+      "Gained foundational exposure to applying machine learning concepts to agricultural image datasets."
     ],
-    futureRoadmap: [
-      "Drone integration for automated aerial scanning."
-    ],
+    futureRoadmap: [],
     features: [
-      { title: "Offline Inference", description: "Runs entirely on-device." },
-      { title: "High Accuracy", description: "Identifies 30+ distinct plant diseases." }
+      { title: "Dataset Exploration", description: "Explored machine learning concepts for agricultural disease detection using plant leaf datasets." }
     ],
-    metrics: [
-      { label: "Model Size", value: "3.2 MB" },
-      { label: "Inference Time", value: "45 ms" },
-      { label: "Accuracy", value: "94.8%" }
-    ],
-    timeline: "4 Months",
+    metrics: [],
+    timeline: "",
     gallery: [],
     videos: [],
-    techStack: ["TensorFlow", "Python", "React Native", "TFLite"],
+    techStack: ["Python"],
     visualization: "cnn",
     github: "",
     liveDemo: "",
     status: "Completed",
     year: "2022",
     category: "Computer Vision",
-    relatedSkills: ["tensorflow", "python"],
-    relatedPatents: ["pat-02"],
-    relatedResearch: [],
-    impact: {
-      users: "1,200+ Farmers",
-      performance: "Real-time edge inference",
-      features: "Quantized CNN, Camera Integration",
-      technologies: "TensorFlow Lite, React Native",
-      challengesSolved: "Offline AI model compression",
-      futureScale: "Drone integration"
-    }
+    relatedSkills: ["python"],
+    relatedPatents: [],
+    relatedResearch: []
   }
 ];

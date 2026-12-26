@@ -102,7 +102,7 @@ export const ABOUT_DATA: AboutData = {
       "Open to new opportunities"
     ],
     highlights: [
-      "Published Patent",
+      "Published Patent Application",
       "Two Additional Patent Applications",
       "Published Research Paper",
       "AI-powered software projects",

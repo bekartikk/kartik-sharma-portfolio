@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useRef, useCallback } from "react";
+import { useReducedMotion } from "framer-motion";
 import { SKILLS, CATEGORIES } from "@/data/skills";
 import { SkillNode } from "./SkillNode";
 import { useSkills } from "@/providers/SkillsProvider";
@@ -14,6 +15,7 @@ interface Line {
 
 export function SkillsGalaxy() {
   const { activeFilters, hoveredSkill, selectedProject } = useSkills();
+  const prefersReducedMotion = useReducedMotion();
   const [lines, setLines] = useState<Line[]>([]);
   const [isResizing, setIsResizing] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -97,7 +99,10 @@ export function SkillsGalaxy() {
     };
 
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      if (resizeTimeout.current) clearTimeout(resizeTimeout.current);
+      window.removeEventListener("resize", handleResize);
+    };
   }, [drawConnections]);
 
   const getColorHex = (colorName: string) => {
@@ -115,7 +120,7 @@ export function SkillsGalaxy() {
       
       {/* SVG Connection Layer */}
       {!isResizing && lines.length > 0 && (
-        <svg className="absolute inset-0 w-full h-full pointer-events-none z-0 hidden md:block">
+        <svg aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none z-0 hidden md:block">
           {lines.map((line) => (
             <path
               key={line.id}
@@ -123,8 +128,8 @@ export function SkillsGalaxy() {
               fill="none"
               stroke="rgba(0,195,255,0.4)"
               strokeWidth="2"
-              className="animate-[draw_0.5s_ease-out_forwards]"
-              style={{ strokeDasharray: 1000, strokeDashoffset: 1000 }}
+              className={prefersReducedMotion ? undefined : "motion-safe:animate-[draw_0.5s_ease-out_forwards]"}
+              style={prefersReducedMotion ? undefined : { strokeDasharray: 1000, strokeDashoffset: 1000 }}
             />
           ))}
           <style jsx>{`

@@ -80,7 +80,7 @@ export function AcademicProfessionalJourney() {
                 <h4 className="text-xl font-bold text-gray-200">{EDUCATION_DATA.degree}</h4>
                 <p className="text-electric-blue font-medium mt-1">{EDUCATION_DATA.university}</p>
                 <div className="inline-block mt-2 mb-6 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-gray-400">
-                  Class of {EDUCATION_DATA.graduationYear}
+                  {EDUCATION_DATA.duration ?? `Class of ${EDUCATION_DATA.graduationYear}`}
                 </div>
                 
                 <h5 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">Relevant Coursework</h5>
@@ -264,14 +264,16 @@ export function AcademicProfessionalJourney() {
             <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-4 py-2">
               <Filter size={16} className="text-gray-400" />
               <span className="text-sm text-gray-400 font-medium">Sort by:</span>
-              <div className="flex gap-2">
+              <div role="group" aria-label="Sort certifications by" className="flex gap-2">
                 {(["Year", "Organization", "Category"] as const).map(opt => (
                   <button 
                     key={opt}
+                    type="button"
+                    aria-pressed={certSort === opt}
                     onClick={() => setCertSort(opt)}
-                    className={`text-xs px-3 py-1 rounded-full transition-colors ${
+                    className={`text-xs px-3 py-1 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue ${
                       certSort === opt 
-                      ? "bg-electric-blue text-white" 
+                      ? "bg-electric-blue text-deep-space font-semibold"
                       : "bg-transparent text-gray-400 hover:text-white hover:bg-white/10"
                     }`}
                   >
@@ -307,7 +309,7 @@ export function AcademicProfessionalJourney() {
                   
                   <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
                     <span className="text-xs font-medium text-success-emerald bg-success-emerald/10 px-2 py-1 rounded-md flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-success-emerald animate-pulse" />
+                      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-success-emerald motion-safe:animate-pulse" />
                       {cert.status}
                     </span>
                     

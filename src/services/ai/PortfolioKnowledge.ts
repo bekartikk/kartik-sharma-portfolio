@@ -6,6 +6,26 @@ import { CONTACT_DATA } from "@/data/contact";
 import { KNOWLEDGE_CONFIG } from "@/data/knowledge";
 import { CERTIFICATIONS_DATA } from "@/data/education";
 
+const FAQ_STOP_WORDS = new Set([
+  "a", "an", "and", "are", "as", "at", "be", "by", "can", "did", "do", "does",
+  "for", "from", "have", "how", "i", "in", "is", "it", "me", "my", "of", "on",
+  "or", "should", "tell", "that", "the", "this", "to", "use", "we", "what",
+  "which", "while", "who", "why", "with", "you", "your", "yourself", "about",
+  "explain", "show", "see", "first", "ai"
+]);
+
+function extractFaqKeywords(question: string): string[] {
+  return Array.from(
+    new Set(
+      question
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, "")
+        .split(/\s+/)
+        .filter((word) => word.length >= 3 && !FAQ_STOP_WORDS.has(word))
+    )
+  );
+}
+
 // Dynamically generate the knowledge base from the single source of truth data files.
 export const PORTFOLIO_KNOWLEDGE: KnowledgeEntity[] = [
   {
@@ -43,7 +63,9 @@ export const PORTFOLIO_KNOWLEDGE: KnowledgeEntity[] = [
     entityType: "Patent" as const,
     keywords: ["patent", "innovation", p.title.toLowerCase()],
     stages: {
-      "Overview": `The patent "${p.title}" was filed in ${p.year}.`,
+      "Overview": p.status === "Published"
+        ? `The patent application "${p.title}" is listed as Published (${p.year}). It is not a granted patent; the official publication number is pending verification.`
+        : `The patent application "${p.title}" is listed as Filed (${p.year}). It is not a granted patent; official filing number is pending verification.`,
       "Problem Being Solved": p.problem,
       "Innovation": p.innovation,
       "Technology": p.technology.join(", "),
@@ -75,15 +97,25 @@ export const PORTFOLIO_KNOWLEDGE: KnowledgeEntity[] = [
     related: []
   })),
   {
+    id: "resume_doc",
+    title: "Resume",
+    entityType: "Contact",
+    keywords: ["resume", "cv", "download resume"],
+    stages: {
+      "Overview": `You can view or download Kartik Sharma's resume here: ${CONTACT_DATA.resumeDownload}`,
+    },
+    related: ["Contact Information", "About Kartik", "Projects"]
+  },
+  {
     id: "contact_info",
     title: "Contact Information",
     entityType: "Contact",
-    keywords: ["contact", "email", "hire", "resume", "github", "linkedin"],
+    keywords: ["contact", "email", "hire", "github", "linkedin", "reach", "connect"],
     stages: {
-      "Overview": "Available for collaboration and hiring.",
-      "Details": `Email: ${CONTACT_DATA.email}. GitHub: ${CONTACT_DATA.github}. LinkedIn: ${CONTACT_DATA.linkedin}.`
+      "Overview": `You can reach Kartik Sharma via Email (${CONTACT_DATA.email}), GitHub (${CONTACT_DATA.github}), or LinkedIn (${CONTACT_DATA.linkedin}). ${CONTACT_DATA.availability}.`,
+      "Details": `Email: ${CONTACT_DATA.email}\n\nGitHub: ${CONTACT_DATA.github}\n\nLinkedIn: ${CONTACT_DATA.linkedin}\n\nResume: ${CONTACT_DATA.resumeDownload}`
     },
-    related: ["About Kartik"]
+    related: ["About Kartik", "Resume"]
   },
   {
     id: "skills_overview",
@@ -101,7 +133,7 @@ export const PORTFOLIO_KNOWLEDGE: KnowledgeEntity[] = [
     id: `faq_${idx}`,
     title: faq.question,
     entityType: "General" as const,
-    keywords: faq.question.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" "),
+    keywords: extractFaqKeywords(faq.question),
     stages: {
       "Overview": faq.answer
     },

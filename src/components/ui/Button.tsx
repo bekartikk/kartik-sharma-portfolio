@@ -12,7 +12,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & AnchorHTMLAt
 export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", children, href, ...props }, ref) => {
     const variants = {
-      primary: "bg-electric-blue text-white hover:bg-electric-blue/90 shadow-[0_0_15px_rgba(0,195,255,0.4)]",
+      primary: "bg-electric-blue text-deep-space hover:bg-electric-blue/90 shadow-[0_0_15px_rgba(0,195,255,0.4)]",
       secondary: "bg-royal-purple text-white hover:bg-royal-purple/90",
       outline: "border-2 border-electric-blue text-electric-blue hover:bg-electric-blue/10",
       ghost: "text-white hover:bg-white/10",
@@ -28,7 +28,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
       whileHover: { scale: 1.02 },
       whileTap: { scale: 0.98 },
       className: cn(
-        "inline-flex items-center justify-center rounded-full font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex items-center justify-center rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 focus-visible:ring-offset-deep-space disabled:pointer-events-none disabled:opacity-50",
         variants[variant],
         sizes[size],
         className

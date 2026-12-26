@@ -2,22 +2,47 @@ import { LLMProvider, Message, ToolCall, KnowledgeEntity, ConversationContext } 
 import { PORTFOLIO_KNOWLEDGE } from "./PortfolioKnowledge";
 import { PortfolioActions } from "./PortfolioActions";
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function matchesKeyword(normalizedQuery: string, keyword: string): boolean {
+  const normalizedKeyword = keyword.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
+  if (!normalizedKeyword) return false;
+  const pattern = new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(normalizedKeyword)}(?:$|[^a-z0-9])`);
+  return pattern.test(normalizedQuery);
+}
+
 export class PortfolioEngine implements LLMProvider {
   
   private detectEntity(query: string): KnowledgeEntity | null {
-    const lowerQuery = query.toLowerCase().replace(/[^a-z0-9 ]/g, "");
+    const lowerQuery = query.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
     let bestMatch: KnowledgeEntity | null = null;
     let maxMatchLen = 0;
     
     for (const entity of PORTFOLIO_KNOWLEDGE) {
       for (const keyword of entity.keywords) {
-        if (lowerQuery.includes(keyword) && keyword.length > maxMatchLen) {
+        if (matchesKeyword(lowerQuery, keyword) && keyword.length > maxMatchLen) {
           bestMatch = entity;
           maxMatchLen = keyword.length;
         }
       }
     }
     return bestMatch;
+  }
+
+  private detectDirectStage(query: string, entity: KnowledgeEntity): string | null {
+    const normalized = query.toLowerCase().trim();
+    for (const stage of Object.keys(entity.stages)) {
+      if (stage.toLowerCase() === normalized) {
+        return stage;
+      }
+    }
+    return null;
+  }
+
+  private isResumeIntent(query: string): boolean {
+    return /\b(resume|cv)\b/i.test(query);
   }
 
   private detectStageRequest(query: string, availableStages: string[]): string | null {
@@ -62,11 +87,42 @@ export class PortfolioEngine implements LLMProvider {
     knowledge: KnowledgeEntity | null,
     clarificationOptions?: string[]
   } {
-    const detected = this.detectEntity(query);
     const updatedContext = { ...context };
     let knowledge: KnowledgeEntity | null = null;
     let clarificationOptions: string[] | undefined = undefined;
     const lowerQuery = query.toLowerCase();
+
+    // 0. Explicit Resume Intent
+    if (this.isResumeIntent(query)) {
+      const resumeEntity = PORTFOLIO_KNOWLEDGE.find((e) => e.id === "resume_doc") || null;
+      if (resumeEntity) {
+        updatedContext.entity = resumeEntity.title;
+        updatedContext.entityType = resumeEntity.entityType || null;
+        updatedContext.topic = resumeEntity.entityType || null;
+        updatedContext.unrelatedTurns = 0;
+        updatedContext.discussionStage = "Overview";
+        updatedContext.discussedStages = ["Overview"];
+        return { updatedContext, knowledge: resumeEntity };
+      }
+    }
+
+    // 0.5. Active Entity Exact Stage Selection (e.g., clicking "Details" after "contact")
+    if (context.entity) {
+      const activeEntity = PORTFOLIO_KNOWLEDGE.find((e) => e.title === context.entity) || null;
+      if (activeEntity) {
+        const directStage = this.detectDirectStage(query, activeEntity);
+        if (directStage) {
+          updatedContext.discussionStage = directStage;
+          updatedContext.unrelatedTurns = 0;
+          updatedContext.discussedStages = Array.from(
+            new Set([...(updatedContext.discussedStages || []), directStage])
+          );
+          return { updatedContext, knowledge: activeEntity };
+        }
+      }
+    }
+
+    const detected = this.detectEntity(query);
 
     // 1. Entity Focus
     if (detected) {
@@ -125,6 +181,10 @@ export class PortfolioEngine implements LLMProvider {
 
   private determineToolCalls(knowledge: KnowledgeEntity | null): ToolCall | null {
     if (!knowledge || !knowledge.entityType) return null;
+
+    if (knowledge.id === "resume_doc") {
+      return { name: "downloadResume", arguments: {} };
+    }
     
     switch (knowledge.entityType) {
       case "Project": return { name: "scrollToSection", arguments: { sectionId: "projects" } };
@@ -187,7 +247,7 @@ export class PortfolioEngine implements LLMProvider {
       };
     }
 
-    if (lowerQuery.includes("hi") || lowerQuery.includes("hello")) {
+    if (/\b(hi|hello|hey)\b/.test(lowerQuery)) {
       return {
         text: "Hello! I am Kartik's AI Portfolio Assistant. I can help you explore his projects, technical skills, or research. What would you like to know?"
       };

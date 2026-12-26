@@ -1,4 +1,5 @@
 "use client";
+import { useRef, useState, useLayoutEffect } from "react";
 import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Skill, CATEGORIES } from "@/data/skills";
 import { useSkills } from "@/providers/SkillsProvider";
@@ -53,12 +54,44 @@ const colorMap = {
 export function SkillNode({ skill }: { skill: Skill }) {
   const { hoveredSkill, setHoveredSkill, selectedProject, searchQuery } = useSkills();
   const prefersReducedMotion = useReducedMotion();
+  const nodeRef = useRef<HTMLButtonElement>(null);
+  const tooltipRef = useRef<HTMLDivElement>(null);
+  const [tooltipOffsetX, setTooltipOffsetX] = useState(0);
 
   const category = CATEGORIES.find(c => c.id === skill.categoryId);
   const colorKey = category?.color as keyof typeof colorMap || "gray-400";
   const styles = colorMap[colorKey];
 
   const isHovered = hoveredSkill === skill.id;
+
+  useLayoutEffect(() => {
+    if (!isHovered) return;
+
+    const updatePosition = () => {
+      const nodeEl = nodeRef.current;
+      const tipEl = tooltipRef.current;
+      if (!nodeEl || !tipEl) return;
+
+      const nodeRect = nodeEl.getBoundingClientRect();
+      const tipWidth = tipEl.offsetWidth;
+      const margin = 12;
+      const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+
+      let desiredLeft = nodeRect.left;
+      if (desiredLeft + tipWidth > viewportWidth - margin) {
+        desiredLeft = viewportWidth - margin - tipWidth;
+      }
+      if (desiredLeft < margin) {
+        desiredLeft = margin;
+      }
+
+      setTooltipOffsetX(Math.round(desiredLeft - nodeRect.left));
+    };
+
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    return () => window.removeEventListener("resize", updatePosition);
+  }, [isHovered]);
   const isRelatedToHovered = hoveredSkill ? skill.relatedSkills.includes(hoveredSkill) || skill.id === hoveredSkill : false;
   const isRelatedToProject = selectedProject ? skill.projects.includes(selectedProject) : false;
   const matchesSearch = searchQuery ? skill.name.toLowerCase().includes(searchQuery.toLowerCase()) || skill.description.toLowerCase().includes(searchQuery.toLowerCase()) : true;
@@ -80,33 +113,43 @@ export function SkillNode({ skill }: { skill: Skill }) {
     opacity = 1;
   }
 
+  const tooltipId = `skill-tooltip-${skill.id}`;
+
   return (
     <m.button
+      ref={nodeRef}
       id={`skill-${skill.id}`}
-      layout
+      type="button"
+      aria-describedby={isHovered ? tooltipId : undefined}
+      layout={!prefersReducedMotion}
       animate={{ opacity, scale, zIndex: isHovered ? 50 : 1 }}
-      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+      transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 25 }}
       onMouseEnter={() => setHoveredSkill(skill.id)}
       onMouseLeave={() => setHoveredSkill(null)}
       onFocus={() => setHoveredSkill(skill.id)}
       onBlur={() => setHoveredSkill(null)}
       className={cn(
-        "relative flex flex-col items-start p-3 md:p-4 rounded-2xl cursor-pointer transition-colors outline-none text-left min-w-[120px]",
+        "relative flex flex-col items-start p-3 md:p-4 rounded-2xl cursor-pointer transition-colors text-left min-w-[120px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 focus-visible:ring-offset-deep-space",
         isHovered ? `${styles.hoverBg} border-2 ${styles.border} ${styles.shadow} backdrop-blur-xl z-[60]` : `bg-white/5 border border-white/10 hover:border-white/20 backdrop-blur-md z-10`
       )}
     >
       <div className="flex items-center gap-3 w-full">
-         <div className={cn(`w-2 h-2 rounded-full ${styles.bg}`, isHovered && "animate-pulse")} />
+         <div aria-hidden="true" className={cn(`w-2 h-2 rounded-full ${styles.bg}`, isHovered && "motion-safe:animate-pulse")} />
          <span className={cn("font-bold text-sm md:text-base whitespace-nowrap", isHovered ? "text-white" : "text-gray-300")}>{skill.name}</span>
       </div>
 
       <AnimatePresence>
         {isHovered && (
           <m.div
-            initial={{ opacity: 0, y: -10 }}
+            ref={tooltipRef}
+            id={tooltipId}
+            role="tooltip"
+            style={{ left: tooltipOffsetX }}
+            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="absolute top-[calc(100%+8px)] left-0 p-4 rounded-xl bg-[#0a0a0a]/95 border border-white/20 shadow-2xl backdrop-blur-2xl overflow-hidden w-max min-w-[220px] max-w-[280px] z-[70] pointer-events-none"
+            exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -10 }}
+            transition={prefersReducedMotion ? { duration: 0 } : undefined}
+            className="absolute top-[calc(100%+8px)] p-4 rounded-xl bg-[#0a0a0a]/95 border border-white/20 shadow-2xl backdrop-blur-2xl overflow-hidden w-max min-w-[200px] max-w-[min(280px,calc(100vw-2rem))] z-[70] pointer-events-none"
           >
             <p className="text-xs text-gray-400 mb-4 whitespace-normal">{skill.description}</p>
             

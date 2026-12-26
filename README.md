@@ -29,7 +29,7 @@ Instead of static pages, the portfolio includes a deterministic AI recruiter ass
 - **Interactive AI Recruiter Assistant:** A deterministic engine capable of simulating technical interviews.
 - **Guided Interview Experience:** Explore projects and research progressively.
 - **Flagship Project Showcase:** Deep dives into architecture, challenges, and lessons learned.
-- **Innovation & Patent Section:** Documentation of published patents and research.
+- **Innovation & Patent Section:** Documentation of published patent application, filed patent applications, and research.
 - **Skills Intelligence Hub:** Interactive mapping of technical capabilities.
 - **Engineering Timeline:** Visual professional journey.
 - **Recruiter Quick Actions:** Direct links to resume, GitHub, and email.
@@ -55,7 +55,7 @@ A personal AI desktop automation engine featuring:
 - Dynamic provider failover architecture
 
 ### Plant Disease Detection
-A highly optimized, edge-deployed Machine Learning application capable of detecting crop diseases using quantized Convolutional Neural Networks for offline agricultural use.
+Explored machine learning concepts for agricultural disease detection using plant leaf datasets.
 
 ---
 
@@ -76,13 +76,12 @@ A highly optimized, edge-deployed Machine Learning application capable of detect
 ### AI & Innovation
 - Prompt Engineering & Context Management
 - Deterministic AI Engine (Zero-Hallucination Architecture)
-- TensorFlow Lite (Edge AI)
 - Vosk (Offline Speech-to-Text)
 
 ---
 
 ## 📚 Research & Innovation
-- **Patents:** Published Indian Patent (Mind Track) and multiple applications.
+- **Patents:** 1 published Indian patent application (Mind Track) and 2 filed patent applications.
 - **Research:** Bioinformatic application of Recurrent Neural Networks in genomics.
 
 ---
@@ -106,10 +105,10 @@ src/
 
 ```bash
 # Clone the repository
-git clone https://github.com/bekartikk/[REPOSITORY_NAME].git
+git clone https://github.com/bekartikk/kartik-sharma-portfolio.git
 
 # Navigate into the directory
-cd [REPOSITORY_NAME]
+cd kartik-sharma-portfolio
 
 # Install dependencies
 npm install
@@ -143,7 +142,7 @@ The interactive resume is available directly through the portfolio application v
 ## 📫 Contact
 
 - **GitHub:** [https://github.com/bekartikk](https://github.com/bekartikk)
-- **LinkedIn:** [https://www.linkedin.com/in/kartik-sharma-14a938210/](https://www.linkedin.com/in/kartik-sharma-14a938210/)
+- **LinkedIn:** [https://www.linkedin.com/in/kartik-sharma-04071a301](https://www.linkedin.com/in/kartik-sharma-04071a301)
 - **Email:** bekartikk2580@gmail.com
 
 ---

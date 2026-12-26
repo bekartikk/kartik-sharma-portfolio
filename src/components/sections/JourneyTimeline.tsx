@@ -47,10 +47,11 @@ export function JourneyTimeline() {
                 <div key={item.id} className="relative flex items-center md:justify-between flex-col md:flex-row w-full group">
                   {/* Dot on the timeline */}
                   <m.div 
-                    initial={{ scale: 0 }}
+                    aria-hidden="true"
+                    initial={prefersReducedMotion ? { scale: 1 } : { scale: 0 }}
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true, margin: "-100px" }}
-                    transition={{ type: "spring", stiffness: 300, delay: 0.2 }}
+                    transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 300, delay: 0.2 }}
                     className="absolute left-8 md:left-1/2 w-8 h-8 rounded-full bg-deep-space border-4 border-electric-blue -translate-x-1/2 flex items-center justify-center z-20 group-hover:shadow-[0_0_20px_rgba(0,195,255,0.6)] group-hover:scale-125 transition-all duration-300"
                   >
                     <div className="w-2 h-2 rounded-full bg-electric-blue group-hover:bg-white transition-colors" />
@@ -61,10 +62,10 @@ export function JourneyTimeline() {
 
                   {/* Content Card */}
                   <m.div 
-                    initial={{ opacity: 0, y: 50, x: prefersReducedMotion ? 0 : (isEven ? 50 : -50) }}
+                    initial={prefersReducedMotion ? { opacity: 1, y: 0, x: 0 } : { opacity: 0, y: 50, x: isEven ? 50 : -50 }}
                     whileInView={{ opacity: 1, y: 0, x: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.6, type: "spring" }}
+                    transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.6, type: "spring" }}
                     className={`w-full md:w-5/12 pl-20 md:pl-0 z-10 ${isEven ? 'order-3 md:text-left' : 'order-1 md:text-right'}`}
                   >
                     <GlassPanel className="p-6 relative overflow-hidden group-hover:border-electric-blue/40 transition-colors duration-500 cursor-default">
@@ -72,7 +73,7 @@ export function JourneyTimeline() {
                       <div className="absolute inset-0 bg-gradient-to-br from-electric-blue/0 to-royal-purple/0 group-hover:from-electric-blue/10 group-hover:to-royal-purple/10 transition-colors duration-500 -z-10" />
                       
                       <div className={`flex items-center gap-4 mb-3 ${!isEven && 'md:flex-row-reverse'}`}>
-                        <div className="p-2 rounded-full bg-white/5 border border-white/10 text-electric-blue group-hover:bg-electric-blue/20 group-hover:text-white transition-colors">
+                        <div className="p-2 rounded-full bg-white/5 border border-white/10 text-electric-blue group-hover:bg-electric-blue/20 group-hover:text-white transition-colors" aria-hidden="true">
                           {getIconForCategory(item.category)}
                         </div>
                         <span className="text-sm font-mono text-royal-purple font-semibold tracking-wider">
@@ -80,12 +81,11 @@ export function JourneyTimeline() {
                         </span>
                       </div>
                       
-                      <h4 className="text-xl font-bold text-white mb-2">{item.title}</h4>
+                      <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
                       
-                      {/* Height animation for description on hover - hidden on desktop by default, always visible on mobile */}
-                      <div className="text-gray-400 text-sm leading-relaxed md:h-0 md:opacity-0 md:-translate-y-2 group-hover:h-auto group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out overflow-hidden md:group-hover:mt-3 md:block flex h-auto opacity-100 translate-y-0 mt-3">
+                      <p className="text-gray-300 text-sm leading-relaxed mt-3">
                         {item.description}
-                      </div>
+                      </p>
                     </GlassPanel>
                   </m.div>
                 </div>

@@ -45,7 +45,7 @@ export function CurrentLearningRoadmap() {
                 
                 <div className="flex-1 space-y-4">
                   <div>
-                    <h5 className="text-xs uppercase tracking-widest text-gray-500 mb-2 flex items-center gap-2">
+                    <h5 className="text-xs uppercase tracking-widest text-gray-400 mb-2 flex items-center gap-2">
                       <Target size={14} className="text-warning-amber" /> Current Focus
                     </h5>
                     <p className="text-sm text-gray-300 leading-relaxed">{topic.focus}</p>

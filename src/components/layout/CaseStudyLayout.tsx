@@ -83,15 +83,44 @@ export function CaseStudyLayout({ config }: { config: CaseStudyConfig }) {
             </div>
             
             <div className="flex flex-wrap items-center gap-4">
-              {config.links.demo && (
-                <MagneticButton magneticStrength={0.15}>
-                  Live Demo <ExternalLink size={18} className="ml-2" />
+              {config.links.demo && /^https?:\/\//.test(config.links.demo) ? (
+                <MagneticButton
+                  magneticStrength={0.15}
+                  href={config.links.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open live demo for ${config.title}`}
+                >
+                  Live Demo <ExternalLink size={18} className="ml-2" aria-hidden="true" />
                 </MagneticButton>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-gray-400 cursor-not-allowed"
+                >
+                  <ExternalLink size={16} className="mr-2" aria-hidden="true" />
+                  Live Demo Unavailable
+                </span>
               )}
-              {config.links.github && (
-                <MagneticButton variant="outline" magneticStrength={0.1}>
-                  <Github size={18} className="mr-2" /> Source Code
+              {config.links.github && /^https?:\/\//.test(config.links.github) ? (
+                <MagneticButton
+                  variant="outline"
+                  magneticStrength={0.1}
+                  href={config.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View source code for ${config.title} on GitHub`}
+                >
+                  <Github size={18} className="mr-2" aria-hidden="true" /> Source Code
                 </MagneticButton>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-gray-400 cursor-not-allowed"
+                >
+                  <Github size={16} className="mr-2" aria-hidden="true" />
+                  Source Code Link Pending
+                </span>
               )}
             </div>
           </m.div>
@@ -111,8 +140,9 @@ export function CaseStudyLayout({ config }: { config: CaseStudyConfig }) {
         {/* Recruiter Impact Section */}
         {config.projectImpact && isRecruiterMode && (
           <m.div 
-             initial={{ opacity: 0, height: 0 }}
+             initial={prefersReducedMotion ? { opacity: 1, height: "auto" } : { opacity: 0, height: 0 }}
              animate={{ opacity: 1, height: "auto" }}
+             transition={prefersReducedMotion ? { duration: 0 } : undefined}
              className="p-8 lg:p-12 border-b border-electric-blue/30 bg-electric-blue/5 overflow-hidden"
           >
              <h4 className="text-xl font-bold text-electric-blue mb-6 flex items-center gap-2">
@@ -121,7 +151,7 @@ export function CaseStudyLayout({ config }: { config: CaseStudyConfig }) {
              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {Object.entries(config.projectImpact).map(([key, val]) => (
                   <div key={key} className="bg-deep-space/50 p-4 rounded-xl border border-white/10">
-                    <span className="text-xs uppercase tracking-widest text-gray-500 mb-1 block">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
+                    <span className="text-xs uppercase tracking-widest text-gray-400 mb-1 block">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
                     <p className="text-sm text-gray-200">{val}</p>
                   </div>
                 ))}
@@ -135,7 +165,7 @@ export function CaseStudyLayout({ config }: { config: CaseStudyConfig }) {
             
             {config.problemSolution && (
               <m.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 className="lg:sticky lg:top-32"
@@ -152,10 +182,10 @@ export function CaseStudyLayout({ config }: { config: CaseStudyConfig }) {
 
             {config.deepDive && (
               <m.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
-                transition={{ delay: 0.2 }}
+                transition={prefersReducedMotion ? { duration: 0 } : { delay: 0.2 }}
               >
                 <h4 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
                   <Database className="text-electric-blue" /> Technical Deep Dive
@@ -188,9 +218,15 @@ export function CaseStudyLayout({ config }: { config: CaseStudyConfig }) {
         {config.links.caseStudy && (
           <div className="p-8 lg:p-12 text-center border-t border-white/5 bg-gradient-to-t from-electric-blue/5 to-transparent relative overflow-hidden">
             <h4 className="text-xl md:text-2xl font-bold text-white mb-6 relative z-10">Dive deeper into the engineering process</h4>
-            <MagneticButton variant="outline" className="group relative z-10">
+            <MagneticButton
+              variant="outline"
+              className="group relative z-10"
+              href={config.links.caseStudy}
+              target={/^https?:\/\//.test(config.links.caseStudy) ? "_blank" : undefined}
+              rel={/^https?:\/\//.test(config.links.caseStudy) ? "noopener noreferrer" : undefined}
+            >
               Read the Full Case Study
-              <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={18} aria-hidden="true" className="ml-2 group-hover:translate-x-1 transition-transform" />
             </MagneticButton>
           </div>
         )}

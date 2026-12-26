@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { m, useInView, useSpring, useTransform } from "framer-motion";
+import { m, useInView, useSpring, useTransform, useReducedMotion } from "framer-motion";
 
 interface AnimatedCounterProps {
   value: number;
@@ -11,18 +11,21 @@ interface AnimatedCounterProps {
 export function AnimatedCounter({ value, label, suffix = "" }: AnimatedCounterProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const prefersReducedMotion = useReducedMotion();
   
-  const springValue = useSpring(0, {
+  const springValue = useSpring(prefersReducedMotion ? value : 0, {
     stiffness: 50,
     damping: 20,
     mass: 1,
   });
 
   useEffect(() => {
-    if (isInView) {
+    if (prefersReducedMotion) {
+      springValue.jump(value);
+    } else if (isInView) {
       springValue.set(value);
     }
-  }, [isInView, springValue, value]);
+  }, [isInView, springValue, value, prefersReducedMotion]);
 
   const display = useTransform(springValue, (current) => Math.round(current));
 

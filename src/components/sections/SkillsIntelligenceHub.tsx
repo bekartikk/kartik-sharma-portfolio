@@ -14,34 +14,42 @@ function SkillsControls() {
     <div className="w-full flex flex-col lg:flex-row gap-6 items-center justify-between mb-12 p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-md relative z-20">
       
       <div className="relative w-full lg:w-96">
-        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+        <label htmlFor="skills-search" className="sr-only">
+          Search skills, projects, or research
+        </label>
+        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none" aria-hidden="true">
           <Search className="h-5 w-5 text-gray-400" />
         </div>
         <input
+          id="skills-search"
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search skills, projects, research..."
-          className="block w-full pl-11 pr-10 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-electric-blue focus:border-transparent transition-all"
+          className="block w-full pl-11 pr-10 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-electric-blue focus:border-transparent transition-all"
         />
         {searchQuery && (
           <button 
+            type="button"
+            aria-label="Clear search"
             onClick={() => setSearchQuery("")}
-            className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white"
+            className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-r-xl"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         )}
       </div>
 
-      <div className="flex flex-wrap gap-2 w-full lg:w-auto justify-start lg:justify-end">
+      <div role="group" aria-label="Filter skills by category" className="flex flex-wrap gap-2 w-full lg:w-auto justify-start lg:justify-end">
         {CATEGORIES.map(cat => {
           const isActive = activeFilters.includes(cat.id);
           return (
             <button
               key={cat.id}
+              type="button"
+              aria-pressed={isActive}
               onClick={() => toggleFilter(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs font-bold tracking-wide uppercase transition-all duration-300 border ${
+              className={`px-4 py-2 rounded-full text-xs font-bold tracking-wide uppercase transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 focus-visible:ring-offset-deep-space ${
                 isActive 
                   ? "bg-white text-black border-white shadow-[0_0_15px_rgba(255,255,255,0.4)] scale-105" 
                   : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white hover:border-white/30"
@@ -98,7 +106,7 @@ export function SkillsIntelligenceHub() {
               </m.p>
             </div>
             
-            {/* Project Integration Placeholder (Architected for Future) */}
+            {/* Interactive Graph Summary */}
             <m.div 
                initial={{ opacity: 0, x: 20 }}
                whileInView={{ opacity: 1, x: 0 }}
@@ -107,11 +115,11 @@ export function SkillsIntelligenceHub() {
                className="w-full md:w-1/3 p-6 bg-black/40 rounded-2xl border border-white/10 text-left relative overflow-hidden group"
             >
                <div className="absolute inset-0 bg-gradient-to-br from-electric-blue/5 to-royal-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-               <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-widest flex items-center gap-2">
-                 <Database size={16} className="text-royal-purple" /> Global State Ready
-               </h4>
+               <h3 className="text-sm font-bold text-white mb-3 uppercase tracking-widest flex items-center gap-2">
+                 <Database size={16} aria-hidden="true" className="text-royal-purple" /> Local Filtering
+               </h3>
                <p className="text-xs text-gray-400 leading-relaxed relative z-10">
-                 The graph architecture is ready for future cross-section integration. Clicking a project in the Featured Showcase will instantly highlight its technical path here.
+                 Search by skill name or description, filter by domain pills, and focus or hover any skill node to inspect details and connected skills within this section.
                </p>
             </m.div>
           </div>

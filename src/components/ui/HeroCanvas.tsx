@@ -1,10 +1,48 @@
 "use client";
 
+import React, { Component, ReactNode, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Sphere, MeshDistortMaterial, Points, PointMaterial } from "@react-three/drei";
-import { useRef, useState } from "react";
 import * as THREE from "three";
 import { useReducedMotion } from "framer-motion";
+
+export function HeroCanvasFallback() {
+  return (
+    <div
+      aria-hidden="true"
+      data-testid="hero-canvas-fallback"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-transparent"
+    >
+      <div className="absolute left-1/2 top-1/2 h-[360px] w-[360px] md:h-[520px] md:w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(0,195,255,0.28),rgba(123,97,255,0.20)_45%,rgba(3,7,18,0)_72%)] blur-2xl" />
+    </div>
+  );
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+export class HeroCanvasErrorBoundary extends Component<
+  { children: ReactNode; fallback?: ReactNode },
+  ErrorBoundaryState
+> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    // Render static fallback cleanly without crashing the portfolio.
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback ?? <HeroCanvasFallback />;
+    }
+    return this.props.children;
+  }
+}
 
 function NeuralParticles({ count = 150 }) {
   const points = useRef<THREE.Points>(null);
@@ -21,7 +59,7 @@ function NeuralParticles({ count = 150 }) {
   });
 
   const time = useRef(0);
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (prefersReducedMotion || !points.current) return;
     time.current += delta;
     points.current.rotation.y = time.current * 0.03;
@@ -46,7 +84,7 @@ function AIOrb() {
   const prefersReducedMotion = useReducedMotion();
 
   const time = useRef(0);
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (prefersReducedMotion || !meshRef.current) return;
     time.current += delta;
     meshRef.current.rotation.x = time.current * 0.1;
@@ -76,14 +114,78 @@ function AIOrb() {
 }
 
 export function HeroCanvas() {
+  const prefersReducedMotion = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const cleanupContextRef = useRef<(() => void) | null>(null);
+  const [contextLost, setContextLost] = useState(false);
+  const [isInView, setIsInView] = useState(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) {
+          setIsInView(entries[0].isIntersecting);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      cleanupContextRef.current?.();
+      cleanupContextRef.current = null;
+    };
+  }, []);
+
+  if (contextLost) {
+    return <HeroCanvasFallback />;
+  }
+
+  const frameloop = prefersReducedMotion || !isInView ? "demand" : "always";
+
   return (
-    <div className="absolute inset-0 -z-10 bg-transparent h-full w-full">
-      <Canvas camera={{ position: [0, 0, 5], fov: 45 }} dpr={[1, 2]}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[10, 10, 10]} intensity={1.5} />
-        <AIOrb />
-        <NeuralParticles />
-      </Canvas>
-    </div>
+    <HeroCanvasErrorBoundary fallback={<HeroCanvasFallback />}>
+      <div
+        ref={containerRef}
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-transparent h-full w-full"
+      >
+        <Canvas
+          camera={{ position: [0, 0, 5], fov: 45 }}
+          dpr={[1, 2]}
+          frameloop={frameloop}
+          onCreated={({ gl }) => {
+            const canvas = gl.domElement;
+            const handleLost = (event: Event) => {
+              event.preventDefault();
+              setContextLost(true);
+            };
+            const handleRestored = () => {
+              setContextLost(false);
+            };
+            canvas.addEventListener("webglcontextlost", handleLost);
+            canvas.addEventListener("webglcontextrestored", handleRestored);
+            cleanupContextRef.current = () => {
+              canvas.removeEventListener("webglcontextlost", handleLost);
+              canvas.removeEventListener("webglcontextrestored", handleRestored);
+            };
+          }}
+        >
+          <ambientLight intensity={0.5} />
+          <directionalLight position={[10, 10, 10]} intensity={1.5} />
+          <AIOrb />
+          <NeuralParticles />
+        </Canvas>
+      </div>
+    </HeroCanvasErrorBoundary>
   );
 }

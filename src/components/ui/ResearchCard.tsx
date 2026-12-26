@@ -1,4 +1,5 @@
 "use client";
+import { useState, useId } from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
 import { ExternalLink, Beaker } from "lucide-react";
@@ -17,6 +18,10 @@ export interface ResearchData {
 }
 
 export function ResearchCard({ research }: { research: ResearchData }) {
+  const [isAbstractExpanded, setIsAbstractExpanded] = useState(false);
+  const abstractId = useId();
+  const isLongAbstract = research.abstract.length > 180;
+
   return (
     <GlassPanel className="p-6 md:p-8 flex flex-col h-full hover:border-royal-purple/50 transition-colors group">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-2">
@@ -28,11 +33,17 @@ export function ResearchCard({ research }: { research: ResearchData }) {
         </div>
         <div className="flex items-center gap-3">
           <Badge variant="glow" className="bg-royal-purple/20 text-royal-purple border-royal-purple/30">
-            <Beaker className="w-3 h-3 mr-1 inline" /> {research.area}
+            <Beaker className="w-3 h-3 mr-1 inline" aria-hidden="true" /> {research.area}
           </Badge>
           {research.link && research.link.trim() !== "" && !research.link.includes("PLACEHOLDER") && (
-            <a href={research.link} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-              <ExternalLink className="w-5 h-5" />
+            <a
+              href={research.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open publication: ${research.title}`}
+              className="text-gray-400 hover:text-white transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue"
+            >
+              <ExternalLink className="w-5 h-5" aria-hidden="true" />
             </a>
           )}
         </div>
@@ -44,21 +55,35 @@ export function ResearchCard({ research }: { research: ResearchData }) {
       
       <div className="flex-1 space-y-6">
         <div>
-          <h5 className="text-xs uppercase tracking-widest text-gray-500 mb-2">Abstract</h5>
-          <p className="text-gray-300 text-sm leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
+          <h5 className="text-xs uppercase tracking-widest text-gray-400 mb-2">Abstract</h5>
+          <p
+            id={abstractId}
+            className={`text-gray-300 text-sm leading-relaxed ${isLongAbstract && !isAbstractExpanded ? "line-clamp-3" : ""}`}
+          >
             {research.abstract}
           </p>
+          {isLongAbstract && (
+            <button
+              type="button"
+              aria-expanded={isAbstractExpanded}
+              aria-controls={abstractId}
+              onClick={() => setIsAbstractExpanded(!isAbstractExpanded)}
+              className="mt-2 text-xs font-medium text-electric-blue hover:text-white transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 focus-visible:ring-offset-deep-space"
+            >
+              {isAbstractExpanded ? "Show less" : "Read more"}
+            </button>
+          )}
         </div>
         
         <div>
-          <h5 className="text-xs uppercase tracking-widest text-gray-500 mb-2">Core Contribution</h5>
+          <h5 className="text-xs uppercase tracking-widest text-gray-400 mb-2">Core Contribution</h5>
           <p className="text-gray-300 text-sm leading-relaxed">
             {research.contribution}
           </p>
         </div>
         
         <div>
-          <h5 className="text-xs uppercase tracking-widest text-gray-500 mb-3">Methodology / Tech</h5>
+          <h5 className="text-xs uppercase tracking-widest text-gray-400 mb-3">Methodology / Tech</h5>
           <div className="flex flex-wrap gap-2">
             {research.technologies.map(tech => (
               <Badge key={tech} variant="outline" className="text-xs py-0.5">{tech}</Badge>
