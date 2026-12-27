@@ -115,7 +115,7 @@ export function AcademicProfessionalJourney() {
                 <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
                   <div className="text-center p-2 sm:p-4 rounded-xl bg-white/5 border border-white/10">
                     <div className="text-2xl sm:text-3xl font-display font-bold text-white mb-1">{PATENT_SUMMARY_DATA.publishedPatents}</div>
-                    <div className="text-[10px] sm:text-xs text-gray-400">Published<br/>Patent</div>
+                    <div className="text-[10px] sm:text-xs text-gray-400">Published Patent<br/>Application</div>
                   </div>
                   <div className="text-center p-2 sm:p-4 rounded-xl bg-white/5 border border-white/10">
                     <div className="text-2xl sm:text-3xl font-display font-bold text-white mb-1">{PATENT_SUMMARY_DATA.patentApplications}</div>

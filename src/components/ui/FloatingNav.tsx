@@ -165,7 +165,7 @@ export function FloatingNav() {
       }}
       animate={hidden ? "hidden" : "visible"}
       transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 200, damping: 25 }}
-      className="fixed bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-0.5 sm:gap-2 md:gap-4 p-1 sm:p-2 bg-deep-space/80 backdrop-blur-xl border border-white/10 rounded-full shadow-[0_0_30px_rgba(0,0,0,0.5)] max-w-[calc(100vw-1rem)] sm:max-w-[calc(100vw-2rem)] overflow-x-auto no-scrollbar"
+      className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] sm:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-0.5 sm:gap-2 md:gap-4 p-1 sm:p-2 bg-deep-space/85 backdrop-blur-xl border border-white/10 rounded-full shadow-[0_0_30px_rgba(0,0,0,0.5)] w-max max-w-[calc(100vw-1rem)] sm:max-w-[calc(100vw-2rem)] overflow-x-auto no-scrollbar"
     >
       <div className="flex items-center gap-0.5 px-0.5 sm:px-2">
         {navItems.map(item => (

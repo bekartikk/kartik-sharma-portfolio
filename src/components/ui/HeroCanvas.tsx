@@ -13,7 +13,7 @@ export function HeroCanvasFallback() {
       data-testid="hero-canvas-fallback"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-transparent"
     >
-      <div className="absolute left-1/2 top-1/2 h-[360px] w-[360px] md:h-[520px] md:w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(0,195,255,0.28),rgba(123,97,255,0.20)_45%,rgba(3,7,18,0)_72%)] blur-2xl" />
+      <div className="absolute left-1/2 top-1/2 h-[360px] w-[360px] md:h-[520px] md:w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(0,195,255,0.18),rgba(123,97,255,0.14)_45%,rgba(3,7,18,0)_72%)] blur-2xl" />
     </div>
   );
 }
@@ -157,7 +157,7 @@ export function HeroCanvas() {
       <div
         ref={containerRef}
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-transparent h-full w-full"
+        className="pointer-events-none absolute inset-0 -z-10 bg-transparent h-full w-full opacity-50 md:opacity-60"
       >
         <Canvas
           camera={{ position: [0, 0, 5], fov: 45 }}
